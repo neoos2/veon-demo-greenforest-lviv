@@ -1,0 +1,5 @@
+---
+interface Props { name: "phone" | "viber" | "telegram" | "mail" | "pin" | "close" | "menu"; size?: number; }
+const { name, size = 24 } = Astro.props;
+---
+<svg class="ic" width={size} height={size} aria-hidden="true" focusable="false"><use href={`#i-${name}`} /></svg>

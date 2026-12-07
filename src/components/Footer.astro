@@ -1,0 +1,37 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, socials, FUTURE } from "../data/site";
+const nav = [
+  { href: "#lviv", label: "Як це працює" },
+  { href: "#kursy", label: "Курси і ціни" },
+  { href: "#start", label: "Як почати" },
+  { href: "#bubble", label: "English Bubble" },
+  { href: "#formaty", label: "Інші формати" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<footer class="site-footer" id="footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="#top" aria-label="Green Forest Львів, на початок сторінки"><Logo class="logo--on-ink" /></a>
+      <p>Курси англійської у Львові. ТОВ «Грін Форест Захід», {contacts.addressFull}.</p>
+    </div>
+    <nav aria-label="Розділи сторінки, футер">
+      <ul class="site-footer__list">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div>
+      <ul class="site-footer__list" data-rec="S-R011">{socials.map((s) => <li><a href={s.href} rel="noopener">{s.name}</a></li>)}</ul>
+    </div>
+    <div class="site-footer__network" data-rec="R-U05">
+      <p class="site-footer__caption">Загальна лінія мережі</p>
+      <a class="site-footer__phone" href={contacts.network.href}>{contacts.network.label}</a>
+    </div>
+  </div>
+  <div class="container site-footer__base">
+    <ul class="site-footer__docs">
+      <li><FutureLink note={FUTURE}>Договір оферти</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+</footer>

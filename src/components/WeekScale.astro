@@ -1,0 +1,17 @@
+---
+// Signature: bar length is proportional to minutes per week (C-001), split into lessons.
+import { MAX_WEEK, type Course } from "../data/site";
+interface Props { course: Course; }
+const { course } = Astro.props;
+const lessonMin = course.perWeek / course.lessons;
+const pct = (course.perWeek / MAX_WEEK) * 100;
+---
+<div class="scale" style={`--w:${pct.toFixed(2)}%`}>
+  <div class="scale__track" aria-hidden="true">
+    <div class="scale__bar">
+      {Array.from({ length: course.lessons }).map((_, i) => <span class="scale__seg" style={`--i:${i}; flex-basis:${(lessonMin / course.perWeek) * 100}%`} />)}
+    </div>
+  </div>
+  <p class="scale__label"><strong>{course.perWeekLabel}</strong> на тиждень</p>
+  <p class="scale__sub">{course.lessonLabel}</p>
+</div>

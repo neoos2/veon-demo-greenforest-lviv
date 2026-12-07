@@ -1,0 +1,6 @@
+---
+// Primary action: opens the channel dialog (JS). Without JS it is a plain anchor to the "Як почати" channels.
+interface Props { course?: string; class?: string; rec?: string; heading?: string; }
+const { course, class: cls, rec, heading } = Astro.props;
+---
+<a href="#start" class:list={["btn", cls]} data-trial={course ?? ""} data-heading={heading} data-rec={rec} aria-haspopup="dialog"><slot /></a>

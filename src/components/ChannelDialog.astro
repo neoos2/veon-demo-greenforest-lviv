@@ -1,0 +1,12 @@
+---
+import Channels from "./Channels.astro";
+import Icon from "./Icon.astro";
+---
+<dialog class="sheet" id="kanaly" aria-labelledby="kanaly-title">
+  <div class="sheet__head">
+    <h2 class="sheet__title" id="kanaly-title"><span data-sheet-heading>Пробне заняття</span><span class="sheet__course" data-sheet-course></span></h2>
+    <button class="sheet__close" type="button" data-sheet-close aria-label="Закрити"><Icon name="close" /></button>
+  </div>
+  <p class="sheet__lead">Перше заняття безкоштовне. Оберіть, як зручно зв'язатися:</p>
+  <Channels class="channels--sheet" showNumbers rec="R-U05" />
+</dialog>

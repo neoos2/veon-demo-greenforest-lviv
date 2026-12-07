@@ -1,0 +1,8 @@
+---
+// Hour axis 0–8 for the week scales. Numbers render via CSS ::after attr(data-v).
+import { MAX_WEEK } from "../data/site";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+const hours = Array.from({ length: MAX_WEEK / 60 + 1 }, (_, h) => h);
+---
+<span class:list={["axis", cls]} aria-hidden="true">{hours.map((h) => <span class="axis__tick" data-v={h} style={`--x:${((h * 60) / MAX_WEEK) * 100}%`} />)}</span>

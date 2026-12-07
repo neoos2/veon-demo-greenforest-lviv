@@ -1,0 +1,41 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import TrialButton from "./TrialButton.astro";
+import Icon from "./Icon.astro";
+import Channels from "./Channels.astro";
+import { FUTURE } from "../data/site";
+const nav = [
+  { href: "#lviv", label: "Як це працює" },
+  { href: "#kursy", label: "Курси і ціни" },
+  { href: "#start", label: "Як почати" },
+  { href: "#bubble", label: "English Bubble" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container site-header__row">
+    <a class="site-header__logo" href="#top" aria-label="Green Forest Львів, на початок сторінки"><Logo /></a>
+    <nav class="site-nav" aria-label="Розділи сторінки">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </nav>
+    <div class="site-header__actions">
+      <FutureLink note={FUTURE} class="site-header__cabinet">Мій кабінет</FutureLink>
+      <TrialButton class="btn--sm site-header__cta" rec="R-U03">Пробне заняття</TrialButton>
+      <details class="menu">
+        <summary class="menu__toggle"><Icon name="menu" /><span>Меню</span></summary>
+        <div class="menu__sheet">
+          <nav aria-label="Меню">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+              <li><a href="#formaty">Інші формати</a></li>
+            </ul>
+          </nav>
+          <p class="menu__note">Перше заняття безкоштовне. Напишіть або зателефонуйте:</p>
+          <Channels class="channels--sheet" />
+          <FutureLink note={FUTURE} class="menu__cabinet">Мій кабінет</FutureLink>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,309 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icons from "../components/Icons.astro";
+import Icon from "../components/Icon.astro";
+import FutureLink from "../components/FutureLink.astro";
+import TrialButton from "../components/TrialButton.astro";
+import WeekScale from "../components/WeekScale.astro";
+import WeekAxis from "../components/WeekAxis.astro";
+import ChannelDialog from "../components/ChannelDialog.astro";
+import Channels from "../components/Channels.astro";
+import { contacts, courses, socials, FUTURE } from "../data/site";
+
+const title = "Курси англійської у Львові — онлайн-групи | Green Forest";
+const description = "Онлайн-групи англійської для дорослих у Львові: Standard, Intensive, Light, IELTS. Офіс на вул. Театральній, 6. Перше заняття безкоштовне.";
+const standard = courses[0];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "#org",
+      name: "Green Forest Львів",
+      legalName: "ТОВ «Грін Форест Захід»",
+      foundingDate: "2000",
+      telephone: "+380931702500",
+      email: "friends.greenforest@gmail.com",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Театральна, 6, оф. 3", addressLocality: "Львів", postalCode: "79006", addressCountry: "UA" },
+      sameAs: socials.map((s) => s.href),
+    },
+    ...courses.map((c) => ({
+      "@type": "Course",
+      name: `${c.name} Online`,
+      description: `${c.term}, ${c.total}, ${c.lessonLabel} на тиждень. Онлайн-група.`,
+      inLanguage: "en",
+      provider: { "@id": "#org" },
+      offers: { "@type": "Offer", price: c.priceValue, priceCurrency: "UAH", category: "Paid" },
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="R-U11,R-U13,R-S05">
+  <Fragment slot="head">
+    <link rel="preload" href="fonts/commissioner-cyr.woff2" as="font" type="font/woff2" crossorigin data-rec="R-S06" />
+    <style is:inline>
+      @font-face { font-family: "Commissioner"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("fonts/commissioner-cyr.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Commissioner"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("fonts/commissioner-lat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+      @font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/notosans-cyr.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+      @font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/notosans-lat.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    </style>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <Fragment slot="header"><Icons /><Header /></Fragment>
+
+  <Section id="hero" class="hero" rec="R-U01,R-U03,R-U12,R-S03,SE-R001,GA-R004,GA-R005,MA-R003,MA-R004">
+    <div class="container hero__grid">
+      <div class="hero__main">
+        <h1 class="hero__title">Курси англійської у&nbsp;Львові:<br class="br-wide" /> <span class="nowrap">онлайн-групи</span><br class="br-wide" /> й&nbsp;офіс на&nbsp;Театральній</h1>
+        <div class="hero__intro">
+        <p class="hero__lead">Групові онлайн-курси для дорослих: уроки вдома за&nbsp;обраним графіком, а&nbsp;у&nbsp;Львові — офіс філії і&nbsp;офлайн-зустрічі English&nbsp;Bubble.</p>
+        <div class="hero__actions">
+          <div class="hero__cta">
+            <TrialButton class="btn--lg">Записатися на пробне заняття</TrialButton>
+            <p class="hero__free">Перше заняття безкоштовне</p>
+          </div>
+          <a class="text-link hero__secondary" href="#kursy">Курси і ціни</a>
+        </div>
+        </div>
+      </div>
+      <figure class="hero__week" data-reveal>
+        <figcaption class="hero__week-title">Тиждень на курсі Standard</figcaption>
+        <p class="hero__axis-cap">Годин англійської на&nbsp;тиждень</p>
+        <WeekAxis class="axis--field" />
+        <WeekScale course={standard} />
+                <div class="hero__week-note">{standard.schedules} на вибір</div>
+      </figure>
+    </div>
+    <div class="container hero__base">
+      <ul class="hero__contacts" aria-label="Львів: адреса і канали">
+        <li><a href={contacts.map} rel="noopener"><Icon name="pin" size={20} />{contacts.addressShort}</a></li>
+        <li><a href={contacts.phone.href}><Icon name="phone" size={20} />{contacts.phone.label}</a></li>
+        <li class="hero__contacts-msg"><a href={contacts.viber.href}><Icon name="viber" size={20} />Viber</a></li>
+        <li class="hero__contacts-msg"><a href={contacts.telegram.href} rel="noopener"><Icon name="telegram" size={20} />Telegram</a></li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="lviv" class="lviv" rec="R-U02">
+    <div class="container lviv__grid">
+      <div class="lviv__intro">
+        <h2>Як це працює у&nbsp;Львові</h2>
+        <p class="lviv__phrase">Заняття — онлайн. Англійська — ще й&nbsp;у&nbsp;Львові.</p>
+        <p class="lviv__text">Усі чотири групові курси проходять онлайн. Офіс філії і&nbsp;зустрічі English Bubble — тут, у&nbsp;місті.</p>
+      </div>
+      <ol class="route route--v" data-reveal>
+        <li class="route__node">
+          <h3>Вдома</h3>
+          <p>Урок у&nbsp;групі за&nbsp;графіком: Standard, Intensive, Light або IELTS онлайн.</p>
+        </li>
+        <li class="route__node">
+          <h3>Театральна, 6, оф.&nbsp;3</h3>
+          <p>Офіс львівської філії, ТОВ «Грін Форест Захід».</p>
+          <a class="text-link" href={contacts.map} rel="noopener">Відкрити на карті</a>
+        </li>
+        <li class="route__node">
+          <h3>Місто</h3>
+          <p>English Bubble: клуби та івенти англійською офлайн у&nbsp;Львові.</p>
+          <a class="text-link" href="#bubble">Про English Bubble</a>
+        </li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="kursy" class="kursy" rec="R-U07,R-U08,GA-R006">
+    <div class="container">
+      <div class="kursy__head">
+        <h2>Курси і ціни</h2>
+        <p class="kursy__lead">Чотири онлайн-курси для дорослих. Порівняйте, скільки англійської на&nbsp;тиждень і&nbsp;скільки коштує курс.</p>
+      </div>
+
+      <div class="courses">
+        <p class="visually-hidden" id="c-group">Оберіть курс для порівняння</p>
+        <input class="courses__radio" type="radio" name="course" id="c-standard" aria-describedby="c-group" checked />
+        <input class="courses__radio" type="radio" name="course" id="c-intensive" />
+        <input class="courses__radio" type="radio" name="course" id="c-light" />
+        <input class="courses__radio" type="radio" name="course" id="c-ielts" />
+        <div class="courses__seg">
+          {courses.map((c) => <label for={`c-${c.id}`} data-for={c.id}>{c.name}</label>)}
+        </div>
+
+        <div class="courses__cols" aria-hidden="true">
+          <span>Курс</span>
+          <span class="courses__axis">
+            <span>Англійської на тиждень, год</span>
+            <WeekAxis />
+          </span>
+          <span>Тривалість</span>
+          <span>Ціна за курс</span>
+        </div>
+
+        <div class="courses__rows" data-reveal>
+          {courses.map((c, i) => (
+            <article class={`course course--${c.id}`} style={`--i:${i}`} aria-labelledby={`t-${c.id}`}>
+              <div class="course__name">
+                <h3 id={`t-${c.id}`}>{c.name}</h3>
+                <p class="course__note">{c.note ?? "онлайн-група"}</p>
+              </div>
+              <WeekScale course={c} />
+              <dl class="course__facts">
+                <div><dt class="visually-hidden">Тривалість</dt><dd>{c.term}</dd></div>
+                <div><dt class="visually-hidden">Уроків</dt><dd>{c.total}</dd></div>
+                <div><dt class="visually-hidden">Графіки</dt><dd>{c.schedules}</dd></div>
+              </dl>
+              <div class="course__price">
+                <p class="course__now"><span class="visually-hidden">Ціна зараз: </span>{c.price}</p>
+                <p class="course__next">з 12.01 — {c.priceNext}</p>
+              </div>
+              <div class="course__cta">
+                <TrialButton course={c.name} class="btn--on-ink">Пробне заняття<span class="visually-hidden"> — {c.name}</span></TrialButton>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="kursy__level">
+        <p><strong>Не знаєте свій рівень?</strong> Пройдіть тест або напишіть нам, і&nbsp;ми підкажемо курс.</p>
+        <div class="kursy__level-links">
+          <FutureLink note={FUTURE} class="fl-on-ink">Тест рівня</FutureLink>
+          <a class="text-link text-link--on-ink" href={contacts.telegram.href} rel="noopener">Написати в&nbsp;Telegram</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="vkliucheno" class="vkliucheno" rec="R-U10">
+    <div class="container vkliucheno__row">
+      <h2>Що входить у&nbsp;кожен курс</h2>
+      <ul class="vkliucheno__list">
+        <li>Безкоштовне перше пробне заняття</li>
+        <li>Онлайн-підручник Notes</li>
+        <li>Тренажер Smarte+</li>
+        <li>Розмовні клуби і&nbsp;додаткові заняття</li>
+        <li>Рівні від Starter до&nbsp;Advanced</li>
+        <li>Комунікативна методика</li>
+        <li>Застосунок My Green Forest в&nbsp;App Store і&nbsp;Google Play</li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section id="start" class="start" rec="R-U03">
+    <div class="container">
+      <h2>Як почати</h2>
+      <ol class="route route--h" data-reveal>
+        <li class="route__node route__node--wide">
+          <h3>Напишіть або зателефонуйте</h3>
+          <p>Офіс у&nbsp;Львові на&nbsp;зв'язку у&nbsp;Viber, Telegram і&nbsp;за&nbsp;телефоном.</p>
+          <Channels class="channels--route" rec="R-U05" />
+        </li>
+        <li class="route__node">
+          <h3>Визначте рівень</h3>
+          <p>Пройдіть тест на&nbsp;визначення рівня.</p>
+          <FutureLink note={FUTURE}>Тест рівня</FutureLink>
+        </li>
+        <li class="route__node">
+          <h3>Пробне заняття</h3>
+          <p>Перше заняття безкоштовне в&nbsp;кожному курсі.</p>
+        </li>
+        <li class="route__node">
+          <h3>Оберіть графік</h3>
+          <p>У Standard — 15+ графіків, у&nbsp;Light — 7, в&nbsp;Intensive — 5, в&nbsp;IELTS — 1.</p>
+        </li>
+      </ol>
+    </div>
+  </Section>
+
+  <Section id="dovira" class="dovira" rec="R-U09">
+    <div class="container dovira__grid">
+      <h2>Чому Green Forest</h2>
+      <p class="dovira__fact">Школа працює з&nbsp;2000&nbsp;року: понад 250&nbsp;тисяч випускників, 20&nbsp;тисяч студентів щороку і&nbsp;оцінка 9.7 на&nbsp;ENGUIDE.</p>
+      <div class="dovira__teachers">
+        <p>Викладачі — рівня Proficiency, з&nbsp;підготовкою і&nbsp;сертифікацією в&nbsp;Teaching Center by Nadiya Dyachuk. У&nbsp;мережі 200 викладачів.</p>
+        <FutureLink note={FUTURE}>Відгуки студентів</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="bubble" class="bubble" rec="R-U02">
+    <div class="container bubble__grid">
+      <h2 class="bubble__title">English Bubble у&nbsp;Львові</h2>
+      <div class="bubble__body">
+        <p class="bubble__lead">Клуби та івенти англійською — офлайн, у&nbsp;місті.</p>
+        <p class="bubble__price">від 499 грн на місяць</p>
+        <div class="bubble__links">
+          <FutureLink note={FUTURE}>Афіша зустрічей</FutureLink>
+          <a class="text-link text-link--ink" href={contacts.telegram.href} rel="noopener">Спитати про зустріч у&nbsp;Telegram</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="formaty" class="formaty">
+    <div class="container">
+      <div class="formaty__head">
+        <h2>Інші формати</h2>
+        <p>Деталі кожного формату підкаже офіс у&nbsp;Львові.</p>
+      </div>
+      <div class="formaty__grid">
+        <article class="format format--a">
+          <h3>Індивідуально 1:1</h3>
+          <p>Від 30 хвилин, для дорослих професіоналів.</p>
+          <p class="format__price">від 7500 грн за пакет</p>
+          <div class="format__links"><FutureLink note={FUTURE}>Детальніше</FutureLink><a class="text-link text-link--on-ink" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" size={20} />Написати в&nbsp;Telegram</a></div>
+        </article>
+        <article class="format format--b">
+          <h3>Діти та підлітки 6–18 років</h3>
+          <p>Окремий продукт партнера мережі «Грін Кантрі»: носії та українські викладачі.</p>
+          <p class="format__price">від 7500 грн за курс</p>
+          <div class="format__links"><FutureLink note={FUTURE}>Детальніше</FutureLink><a class="text-link" href={contacts.phone.href}><Icon name="phone" size={20} />{contacts.phone.label}</a></div>
+        </article>
+        <article class="format format--c">
+          <h3>Англійська для компаній</h3>
+          <p>Групові, індивідуальні, онлайн-курси або мікс; компанія оплачує від 0 до 100%.</p>
+          <p class="format__price">від 995 грн за заняття</p>
+          <div class="format__links"><FutureLink note={FUTURE}>Детальніше</FutureLink><a class="text-link" href={contacts.viber.href}><Icon name="viber" size={20} />Написати у&nbsp;Viber</a></div>
+        </article>
+        <article class="format format--d">
+          <h3>Ctrl+F для ветеранів</h3>
+          <p>Control Your Future — безоплатні курси для ветеранів і&nbsp;військових.</p>
+          <div class="format__links"><FutureLink note={FUTURE}>Детальніше</FutureLink><a class="text-link" href={contacts.phone.href}><Icon name="phone" size={20} />{contacts.phone.label}</a></div>
+        </article>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kontakty" class="kontakty" rec="R-U05">
+    <div class="container kontakty__grid">
+      <div class="kontakty__place">
+        <h2><span class="visually-hidden">Контакти у Львові: </span>Театральна, 6</h2>
+        <p class="kontakty__addr">79006, Львів, оф.&nbsp;3</p>
+        <a class="text-link text-link--on-ink" href={contacts.map} rel="noopener"><Icon name="pin" size={20} />Відкрити на&nbsp;карті</a>
+      </div>
+      <div class="kontakty__channels">
+        <p class="kontakty__caption">Контакти офісу у&nbsp;Львові</p>
+        <ul class="kontakty__list">
+          <li><a class="channel channel--big" href={contacts.phone.href}><Icon name="phone" /><span class="channel__name">Телефон</span><span class="channel__meta">{contacts.phone.label}</span></a></li>
+          <li><a class="channel channel--big" href={contacts.viber.href}><Icon name="viber" /><span class="channel__name">Viber</span><span class="channel__meta">{contacts.viber.label}</span></a></li>
+          <li><a class="channel channel--big" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" /><span class="channel__name">Telegram</span><span class="channel__meta">{contacts.telegram.label}</span></a></li>
+          <li><a class="channel channel--big" href={contacts.email.href}><Icon name="mail" /><span class="channel__name">E-mail</span><span class="channel__meta">{contacts.email.label}</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Fragment slot="after">
+    <div class="bottom-bar" data-rec="R-U06,R-S01" inert>
+      <TrialButton class="btn--bar">Пробне заняття</TrialButton>
+      <TrialButton class="bottom-bar__msg" heading="Зв'язатися з офісом у Львові">Зв'язатися</TrialButton>
+    </div>
+    <ChannelDialog />
+  </Fragment>
+
+  <Footer slot="footer" />
+</Base>

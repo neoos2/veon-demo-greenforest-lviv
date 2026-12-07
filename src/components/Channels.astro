@@ -1,0 +1,12 @@
+---
+// Real Lviv channels from client.json. One phone per link.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { class?: string; showNumbers?: boolean; rec?: string; }
+const { class: cls, showNumbers = false, rec } = Astro.props;
+---
+<ul class:list={["channels", cls]} data-rec={rec}>
+  <li><a class="channel" href={contacts.viber.href}><Icon name="viber" /><span class="channel__name">Viber</span>{showNumbers && <span class="channel__meta">{contacts.viber.label}</span>}</a></li>
+  <li><a class="channel" href={contacts.telegram.href} rel="noopener"><Icon name="telegram" /><span class="channel__name">Telegram</span>{showNumbers && <span class="channel__meta">{contacts.telegram.label}</span>}</a></li>
+  <li><a class="channel" href={contacts.phone.href}><Icon name="phone" /><span class="channel__name">{showNumbers ? "Телефон офісу" : "Зателефонувати в офіс у Львові"}</span>{showNumbers && <span class="channel__meta">{contacts.phone.label}</span>}</a></li>
+</ul>
